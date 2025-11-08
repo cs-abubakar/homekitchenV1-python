@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+<div class="bg-white shadow rounded-lg">
+    <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+        <h3 class="text-lg leading-6 font-medium text-gray-900">
+            Export Reports
+        </h3>
+        <p class="mt-1 text-sm text-gray-500">
+            Download CSV reports for analysis and record-keeping
+        </p>
+    </div>
+
+    <div class="px-4 py-5 sm:p-6">
+        <!-- Export Options -->
+        <div class="space-y-6">
+            <!-- Students Export -->
+            <div class="border-b border-gray-200 pb-6">
+                <h4 class="text-base font-medium text-gray-900 mb-3">Students Report</h4>
+                <p class="text-sm text-gray-500 mb-4">Export complete list of all students with their details.</p>
+                <a href="{% url 'canteen:export_students' %}"
+                   class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    📥 Export Students CSV
+                </a>
+            </div>
+
+            <!-- Subscriptions Export -->
+            <div class="border-b border-gray-200 pb-6">
+                <h4 class="text-base font-medium text-gray-900 mb-3">Subscriptions Report</h4>
+                <p class="text-sm text-gray-500 mb-4">Export subscriptions with filters for status, package type, and date range.</p>
+
+                <form method="GET" action="{% url 'canteen:export_subscriptions' %}" class="space-y-4">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-4">
+                        <div>
+                            <label for="status" class="block text-sm font-medium text-gray-700">Status</label>
+                            <select id="status" name="status" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+                                <option value="">All Statuses</option>
+                                <option value="ACTIVE">Active</option>
+                                <option value="EXPIRING_SOON">Expiring Soon</option>
+                                <option value="EXPIRED">Expired</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="package" class="block text-sm font-medium text-gray-700">Package Type</label>
+                            <select id="package" name="package" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+                                <option value="">All Packages</option>
+                                <option value="ONE_TIME">One-Time</option>
+                                <option value="TWO_TIME">Two-Time</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="start_date" class="block text-sm font-medium text-gray-700">Start Date</label>
+                            <input type="date" id="start_date" name="start_date" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        </div>
+                        <div>
+                            <label for="end_date" class="block text-sm font-medium text-gray-700">End Date</label>
+                            <input type="date" id="end_date" name="end_date" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        </div>
+                    </div>
+                    <button type="submit"
+                            class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        📥 Export Subscriptions CSV
+                    </button>
+                </form>
+            </div>
+
+            <!-- Payments Export -->
+            <div class="border-b border-gray-200 pb-6">
+                <h4 class="text-base font-medium text-gray-900 mb-3">Payments Report</h4>
+                <p class="text-sm text-gray-500 mb-4">Export payment transactions with filters for payment method and date range.</p>
+
+                <form method="GET" action="{% url 'canteen:export_payments' %}" class="space-y-4">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                        <div>
+                            <label for="payment_method" class="block text-sm font-medium text-gray-700">Payment Method</label>
+                            <select id="payment_method" name="method" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+                                <option value="">All Methods</option>
+                                <option value="CASH">Cash</option>
+                                <option value="WECHAT_PAY">WeChat Pay</option>
+                                <option value="ALIPAY">Alipay</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="payment_start_date" class="block text-sm font-medium text-gray-700">Start Date</label>
+                            <input type="date" id="payment_start_date" name="start_date" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        </div>
+                        <div>
+                            <label for="payment_end_date" class="block text-sm font-medium text-gray-700">End Date</label>
+                            <input type="date" id="payment_end_date" name="end_date" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        </div>
+                    </div>
+                    <button type="submit"
+                            class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        📥 Export Payments CSV
+                    </button>
+                </form>
+            </div>
+
+            <!-- Extra Orders Export -->
+            <div class="border-b border-gray-200 pb-6">
+                <h4 class="text-base font-medium text-gray-900 mb-3">Extra Orders Report</h4>
+                <p class="text-sm text-gray-500 mb-4">Export extra orders with date range filters.</p>
+
+                <form method="GET" action="{% url 'canteen:export_extra_orders' %}" class="space-y-4">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div>
+                            <label for="extra_start_date" class="block text-sm font-medium text-gray-700">Start Date</label>
+                            <input type="date" id="extra_start_date" name="start_date" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        </div>
+                        <div>
+                            <label for="extra_end_date" class="block text-sm font-medium text-gray-700">End Date</label>
+                            <input type="date" id="extra_end_date" name="end_date" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        </div>
+                    </div>
+                    <button type="submit"
+                            class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        📥 Export Extra Orders CSV
+                    </button>
+                </form>
+            </div>
+
+            <!-- Revenue Summary Export -->
+            <div>
+                <h4 class="text-base font-medium text-gray-900 mb-3">Revenue Summary Report</h4>
+                <p class="text-sm text-gray-500 mb-4">Export revenue summary showing payments and extra orders totals.</p>
+
+                <form method="GET" action="{% url 'canteen:export_revenue_summary' %}" class="space-y-4">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div>
+                            <label for="revenue_start_date" class="block text-sm font-medium text-gray-700">Start Date</label>
+                            <input type="date" id="revenue_start_date" name="start_date" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        </div>
+                        <div>
+                            <label for="revenue_end_date" class="block text-sm font-medium text-gray-700">End Date</label>
+                            <input type="date" id="revenue_end_date" name="end_date" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                        </div>
+                    </div>
+                    <button type="submit"
+                            class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                        📥 Export Revenue Summary CSV
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Help Section -->
+<div class="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
+    <div class="flex">
+        <div class="flex-shrink-0">
+            <svg class="h-5 w-5 text-blue-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+            </svg>
+        </div>
+        <div class="ml-3">
+            <h3 class="text-sm font-medium text-blue-800">
+                Export Information
+            </h3>
+            <div class="mt-2 text-sm text-blue-700">
+                <ul class="list-disc list-inside space-y-1">
+                    <li>All exports are in CSV format and can be opened in Excel or Google Sheets</li>
+                    <li>Use the date filters to export data for specific time periods</li>
+                    <li>Empty filters will export all available data</li>
+                    <li>For large datasets, exports may take a few moments to complete</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
